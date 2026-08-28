@@ -1,0 +1,12 @@
+# Build output
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# Never commit measurement data — it belongs to whoever surveyed it
+*.raw.txt
+E_RECORD*
+Sprinter_Dane/
+Zgrane_dane/
