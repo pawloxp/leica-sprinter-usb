@@ -102,6 +102,10 @@ MESSAGES = {
             "Copy this folder somewhere safe before you clear the instrument memory."
         ),
         "memory": "Instrument memory:",
+        "info_model": "Model",
+        "info_serial": "Serial",
+        "info_firmware": "Firmware",
+        "info_temp": "Temperature",
         "press_enter": "Press Enter to close...",
         "aborted": "Cancelled.",
         "empty": "The instrument reports no stored data.",
@@ -145,6 +149,10 @@ MESSAGES = {
             "Skopiuj ten folder w bezpieczne miejsce, zanim wyczyscisz pamiec przyrzadu."
         ),
         "memory": "Pamiec przyrzadu:",
+        "info_model": "Model",
+        "info_serial": "Nr seryjny",
+        "info_firmware": "Firmware",
+        "info_temp": "Temperatura",
         "press_enter": "Nacisnij Enter, aby zamknac...",
         "aborted": "Przerwano.",
         "empty": "Przyrzad zglasza brak zapisanych danych.",
@@ -550,10 +558,10 @@ def action_all(dev: Sprinter, t: Translator, out_dir: str) -> None:
 
 def action_info(dev: Sprinter, t: Translator) -> None:
     print()
-    print(f"  {'Model':16} {dev.product_name}")
-    print(f"  {'Serial':16} {dev.serial}")
-    print(f"  {'Firmware':16} {dev.firmware}")
-    print(f"  {'Temperature':16} {dev.temperature:.1f} C")
+    print(f"  {t('info_model'):16} {dev.product_name}")
+    print(f"  {t('info_serial'):16} {dev.serial}")
+    print(f"  {t('info_firmware'):16} {dev.firmware}")
+    print(f"  {t('info_temp'):16} {dev.temperature:.1f} C")
 
 
 def interactive(dev: Sprinter, t: Translator, out_dir: str) -> None:

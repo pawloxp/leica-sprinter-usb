@@ -8,6 +8,9 @@ Windows 10 and 11, without Leica's original kernel driver.
 Made by **Dolnośląskie Biuro Geodezyjne (DBG)** · MIT licence · no telemetry, no
 network access, nothing hidden.
 
+> 🇬🇧 Step-by-step guide: **[INSTALL.md](INSTALL.md)** &nbsp;·&nbsp;
+> 🇵🇱 Instrukcja krok po kroku po polsku: **[INSTALL.pl.md](INSTALL.pl.md)**
+
 ---
 
 ## The problem this solves
@@ -46,7 +49,8 @@ and which this project deliberately never issues.
 
 ## Getting started
 
-Two ways in, both fine. Full step-by-step in Polish: **[INSTALL.md](INSTALL.md)**.
+Two ways in, both fine. Full step-by-step guide: **[INSTALL.md](INSTALL.md)**
+(**[po polsku](INSTALL.pl.md)**).
 
 ### The easy way — ready-made program
 
@@ -196,9 +200,14 @@ pozostałe pliki oraz pokazać dane przyrządu.
 **Program wyłącznie czyta.** Niczego nie zapisuje do przyrządu, nie kasuje
 pamięci, nie rusza firmware'u.
 
-**Jak zacząć.** Instrukcja krok po kroku dla nietechnicznych: **[INSTALL.md](INSTALL.md)**.
-W skrócie: raz podpinasz sterownik WinUSB programem Zadig, potem uruchamiasz
-`SprinterDownload.exe` i wybierasz **1**.
+**Jak zacząć.** Pełna instrukcja krok po kroku, po polsku, napisana dla osób
+nietechnicznych: **[INSTALL.pl.md](INSTALL.pl.md)**. W skrócie: raz podpinasz
+sterownik WinUSB programem Zadig, potem uruchamiasz `SprinterDownload.exe`
+i wybierasz **1**.
+
+**Program po polsku.** Domyślnie mówi po angielsku, bo repozytorium jest
+międzynarodowe. Polski interfejs włączysz poleceniem
+`SprinterDownload.exe --lang pl` albo zmienną `SPRINTER_LANG=pl`.
 
 **Uwaga o wartościach.** Wielkości liniowe są w **milimetrach** — `175513.000`
 to 175,513 m. Sprawdź wynik z dziennikiem polowym i skopiuj dane w drugie

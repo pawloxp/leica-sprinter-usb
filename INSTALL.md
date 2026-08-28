@@ -1,156 +1,157 @@
 <img src="assets/logo_dbg.png" alt="DBG" width="90" align="right">
 
-# Instrukcja — pobieranie danych ze Sprintera
+# Installation and use
 
-Dla osoby, która chce po prostu zgrać pomiar i nie musi wiedzieć, jak to działa.
-Całość zajmuje **kilkanaście minut za pierwszym razem**, a potem około minuty.
+Written for someone who just wants to get their measurements off the instrument
+and does not need to know how any of this works.
 
-Kroki 1 i 2 robisz **raz na danym komputerze**. Później zaczynasz od kroku 3.
+**🇵🇱 Wersja polska: [INSTALL.pl.md](INSTALL.pl.md)**
 
----
-
-## Co będzie potrzebne
-
-* Sprinter 150M albo 250M
-* kabel USB do Sprintera (ten, który wchodzi w gniazdo w komorze baterii)
-* komputer z Windows 10 lub 11
-* uprawnienia administratora — tylko do kroku 2
+Steps 1 and 2 are done **once per computer**. After that you start at step 3.
+First time through takes about fifteen minutes; every time after that, a minute.
 
 ---
 
-## Krok 1. Podłącz i włącz przyrząd
+## What you need
 
-1. **Wyjmij pojemnik z bateriami.** Gniazdo kabla jest pod nim, w komorze baterii.
-   Przy podłączonym kablu Sprinter jest zasilany z komputera i z baterii i tak
-   nie da się go zasilić.
-2. Wepnij kabel w Sprinter i w komputer.
-3. **Włącz Sprinter.**
-4. Sprawdź ekran: ma pojawić się **ikona USB**, a przyrząd ma **piknąć dwa razy**.
-
-> Nie ma ikony? Wyłącz i włącz Sprinter jeszcze raz, przy podłączonym kablu.
-> Czasem trzeba powtórzyć. To normalne, sama Leica o tym pisze w swojej instrukcji.
+* a Sprinter 150M or 250M
+* the Sprinter USB cable (the one that goes into the battery compartment)
+* a Windows 10 or 11 computer
+* administrator rights — for step 2 only
 
 ---
 
-## Krok 2. Sterownik WinUSB — raz na komputer
+## Step 1. Connect and switch on
 
-Windows musi przypisać Sprinterowi sterownik **WinUSB**. Służy do tego darmowy
-program **Zadig** — jeden plik, nie instaluje się, po prostu się go uruchamia.
+1. **Take out the battery holder.** The socket is underneath it, inside the
+   battery compartment. With the cable connected the Sprinter runs on USB power;
+   it cannot run on batteries at the same time.
+2. Plug the cable into the Sprinter and into the computer.
+3. **Switch the Sprinter on.**
+4. Check the display: a **USB icon** should appear and the instrument should
+   **beep twice**.
 
-1. Pobierz Zadiga ze strony **https://zadig.akeo.ie/** i uruchom.
-   Zgódź się na pytanie o uprawnienia administratora.
-2. W menu **Options** zaznacz **List All Devices**.
-3. Z listy rozwijanej u góry wybierz pozycję **Sprinter**.
-4. W polu po prawej (to ze strzałkami ▲▼) ustaw **WinUSB**.
-5. Kliknij **Install Driver** albo **Replace Driver**.
-6. Poczekaj. Po chwili pojawi się potwierdzenie — zamknij Zadiga.
-
-To wszystko. Ten krok zmienia sterownik tylko dla Sprintera i niczego innego
-w komputerze nie rusza.
-
-> **Uwaga:** po tej zmianie oryginalny *Sprinter Data Loader* Leiki przestanie
-> widzieć przyrząd na tym komputerze. Jeśli u Ciebie działał i chcesz go
-> odzyskać, patrz sekcja *Powrót do programu Leiki* na końcu.
+> No icon? Switch the instrument off and on again with the cable connected.
+> Sometimes it takes a second attempt — Leica's own manual says the same.
 
 ---
 
-## Krok 3. Pobierz program
+## Step 2. The WinUSB driver — once per computer
 
-Wejdź na stronę **Releases** repozytorium i pobierz plik
-**`SprinterDownload.exe`**. Zapisz go gdziekolwiek — na pulpicie jest dobrze.
+Windows has to bind the Sprinter to the **WinUSB** driver. The tool for that is
+**Zadig**: a single free program that does not install itself, you just run it.
 
-**Windows może ostrzec, że plik pochodzi od nieznanego wydawcy.** To normalne:
-program nie jest podpisany certyfikatem, bo jesteśmy biurem geodezyjnym, a nie
-firmą software'ową. Kliknij **Więcej informacji → Uruchom mimo to**.
+1. Download Zadig from **https://zadig.akeo.ie/** and run it. Accept the
+   administrator prompt.
+2. In the **Options** menu, tick **List All Devices**.
+3. In the drop-down at the top, select **Sprinter**.
+4. In the target box on the right (the one with ▲▼ arrows), choose **WinUSB**.
+5. Click **Install Driver** / **Replace Driver**.
+6. Wait for the confirmation, then close Zadig.
 
-Jeśli wolisz sprawdzić plik przed uruchomieniem — otwórz PowerShell w folderze
-z pobranym plikiem i wpisz:
+That is all. This affects the Sprinter only and changes nothing else on the
+computer.
+
+> **Note:** after this, Leica's own *Sprinter Data Loader* will no longer see the
+> instrument on this computer. If it was working for you and you want it back,
+> see *Going back to Leica's software* at the end.
+
+---
+
+## Step 3. Get the program
+
+Download **`SprinterDownload.exe`** from the **Releases** page of this
+repository. Anywhere is fine — the desktop works.
+
+**Windows will probably warn you about an unknown publisher.** That is expected:
+the program is not code-signed, because we are a survey office rather than a
+software vendor. Click **More info → Run anyway**.
+
+If you would rather check the file first, open PowerShell in the download folder:
 
 ```powershell
 Get-FileHash .\SprinterDownload.exe -Algorithm SHA256
 ```
 
-Wynik musi zgadzać się z sumą kontrolną podaną przy wydaniu na GitHubie.
-Możesz też zbudować program samodzielnie ze źródła — patrz `build_exe.bat`.
+The result must match the checksum published with the release. You can also
+build the program yourself from source — see `build_exe.bat`.
 
 ---
 
-## Krok 4. Pobierz dane
+## Step 4. Download the data
 
-1. Upewnij się, że Sprinter jest **podłączony i włączony**, z ikoną USB na ekranie.
-2. Uruchom **`SprinterDownload.exe`**.
-3. Powinieneś zobaczyć u góry nazwę przyrządu i jego numer, na przykład:
+1. Make sure the Sprinter is **connected and switched on**, with the USB icon
+   on its display.
+2. Run **`SprinterDownload.exe`**.
+3. You should see the instrument identified at the top, for example:
 
    ```
    Instrument: Sprinter250  s/n 2xxxxxx  firmware P08.07.05
    ```
 
-4. Wpisz **`1`** i naciśnij Enter. Pozycja **1** to *Download measurement data* —
-   właśnie o nią chodzi.
+4. Type **`1`** and press Enter — *Download measurement data*.
+5. Wait. A full day of levelling takes some seconds.
 
-> Program mówi po angielsku, bo jest udostępniony międzynarodowo. Jeśli wolisz
-> polski, uruchom go z wiersza poleceń: `SprinterDownload.exe --lang pl`.
-5. Poczekaj. Pobieranie całodziennego pomiaru trwa kilkanaście sekund.
+**Do not unplug the cable or switch the instrument off while it is downloading.**
 
-**Nie odłączaj kabla i nie wyłączaj przyrządu w trakcie pobierania.**
+> Prefer Polish? Run it as `SprinterDownload.exe --lang pl`.
 
 ---
 
-## Gdzie są dane
+## Where the data goes
 
-W folderze **`Dokumenty\Sprinter`**. Powstają trzy pliki:
+Into **`Documents\Sprinter`**. Three files are written:
 
-| Plik | Do czego |
+| File | What for |
 |---|---|
-| `E_RECORD_<data>.csv` | **ten otwierasz w Excelu** |
-| `E_RECORD_<data>.txt` | ten sam pomiar jako zwykły tekst |
-| `E_RECORD_<data>.raw.txt` | dokładna kopia z przyrządu, nietknięta — na wszelki wypadek |
+| `E_RECORD_<date>.csv` | **open this one in Excel** |
+| `E_RECORD_<date>.txt` | the same records as plain text |
+| `E_RECORD_<date>.raw.txt` | an exact, untouched copy from the instrument |
 
-### Ważne przy czytaniu wyników
+### Reading the numbers
 
-Wartości liniowe są w **milimetrach**. Zapis `175513.000` oznacza **175,513 m**.
+Linear values are in **millimetres**. `175513.000` means **175.513 m**.
 
-### Zanim wyczyścisz pamięć Sprintera
+### Before you clear the instrument memory
 
-1. Otwórz plik `.csv` i porównaj z dziennikiem polowym — liczbę punktów
-   i kilka wysokości.
-2. **Skopiuj folder w drugie miejsce** — chmura, dysk sieciowy, pendrive.
+1. Open the `.csv` and check it against your field book — the number of points
+   and a few heights.
+2. **Copy the folder somewhere else** — cloud, network drive, USB stick.
 
-Dopiero potem kasuj pamięć przyrządu. Program niczego w Sprinterze nie zmienia,
-więc dane zostają tam do momentu, aż sam je usuniesz.
+Only then clear the instrument. This program never changes anything on the
+Sprinter, so your data stays there until you delete it yourself.
 
 ---
 
-## Gdy coś nie działa
+## When something does not work
 
-| Co widzisz | Co zrobić |
+| What you see | What to do |
 |---|---|
-| `No Sprinter found on USB` | Sprawdź po kolei: kabel wpięty, przyrząd **włączony**, ikona USB na ekranie. Najczęstsza przyczyna to wyłączony przyrząd — Sprinter sam gaśnie po 15 minutach bezczynności. |
-| `Windows has bound it to the '...' driver` | Krok 2 nie został wykonany albo się nie powiódł. Powtórz go Zadigiem. |
-| `The instrument did not answer` | Zamknij Sprinter Data Loader, jeśli jest otwarty. Odłącz kabel, odczekaj pięć sekund, podłącz ponownie. |
-| Program zamyka się od razu | Uruchom go z wiersza poleceń (`cmd`), żeby zobaczyć komunikat, i wyślij go nam w zgłoszeniu. |
-| Ostrzeżenie SmartScreen | „Więcej informacji" → „Uruchom mimo to". Plik nie jest podpisany — patrz krok 3. |
+| `No Sprinter found on USB` | Check in order: cable seated, instrument **switched on**, USB icon on the display. The usual cause is a powered-down instrument — the Sprinter switches itself off after 15 minutes idle. |
+| `Windows has bound it to the '...' driver` | Step 2 was not done, or did not take. Repeat it with Zadig. |
+| `The instrument did not answer` | Close Leica's Sprinter Data Loader if it is open. Unplug the cable, wait five seconds, plug it back in. |
+| The window closes immediately | Run it from a command prompt so you can read the message, and include that message in your report. |
+| SmartScreen warning | "More info" → "Run anyway". The file is unsigned — see step 3. |
 
-Nadal nie działa? Załóż zgłoszenie (*issue*) w repozytorium i napisz: model
-przyrządu, wersję Windows i **dokładną treść komunikatu**.
+Still stuck? Open an issue and include: instrument model, Windows version and
+the **exact message** you saw.
 
 ---
 
-## Powrót do programu Leiki
+## Going back to Leica's software
 
-Jeśli na tym komputerze oryginalny *Sprinter Data Loader* działał i chcesz go
-odzyskać, zainstaluj z powrotem sterownik Leiki:
+If Leica's *Sprinter Data Loader* used to work on this computer and you want it
+back, reinstall Leica's driver:
 
 ```
-Sprinter_DataLoader\Drivers\amd64\dpinst.exe      (uruchom jako administrator)
+Sprinter_DataLoader\Drivers\amd64\dpinst.exe      (run as administrator)
 ```
 
-Zadziała to tylko tam, gdzie sterownik Leiki w ogóle się ładuje — czyli na
-starszych systemach albo przy wyłączonym Secure Boot. Na świeżo zainstalowanym
-Windows 11 z Secure Boot skończy się to **Kodem 39** w Menedżerze urządzeń
-i właśnie dlatego to narzędzie powstało.
+This only helps where Leica's driver can load at all — older systems, or Secure
+Boot switched off. On a clean Windows 11 install with Secure Boot it ends in
+**Code 39** in Device Manager, which is the reason this tool exists.
 
 ---
 
-<sub>Dolnośląskie Biuro Geodezyjne · licencja MIT · program działa wyłącznie
-lokalnie, nie łączy się z siecią i niczego nie wysyła.</sub>
+<sub>Dolnośląskie Biuro Geodezyjne · MIT licence · runs entirely locally, makes no
+network connections and sends nothing anywhere.</sub>
