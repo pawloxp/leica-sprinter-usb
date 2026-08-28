@@ -24,7 +24,7 @@ import sys
 import time
 from typing import Iterable, NamedTuple
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "Dolnoslaskie Biuro Geodezyjne (DBG)"
 __license__ = "MIT"
 
@@ -56,6 +56,13 @@ CMD_SOFTWARE_VER = 0x2A
 CMD_TEMPERATURE = 0x0D
 
 DATA_FILE = "E_RECORD.TXT"
+
+# Exit codes, so a wrapper script can act on the result without parsing text.
+EXIT_OK = 0
+EXIT_FAILED = 1
+EXIT_NO_DEVICE = 2      # nothing on USB: unplugged, or switched off
+EXIT_WRONG_DRIVER = 3   # present, but not bound to WinUSB
+EXIT_NO_ANSWER = 4      # bound correctly, but the instrument stays silent
 
 
 # --------------------------------------------------------------------------
@@ -599,6 +606,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--get", metavar="NAME", help="download a single file by name")
     parser.add_argument("--all", action="store_true", help="download every file")
     parser.add_argument("--info", action="store_true", help="show instrument information")
+    parser.add_argument("--check", action="store_true",
+                        help="test the connection and exit with a status code "
+                             "(0 ready, 2 not found, 3 wrong driver, 4 no answer)")
     parser.add_argument("--out", metavar="DIR", default=None, help="output directory")
     parser.add_argument("--lang", choices=sorted(MESSAGES), default=None, help="interface language")
     parser.add_argument("--version", action="version", version=f"sprinter_usb {__version__}")
@@ -606,7 +616,26 @@ def main(argv: list[str] | None = None) -> int:
 
     t = Translator(args.lang or detect_language())
     out_dir = args.out or default_output_dir()
-    batch = args.list or args.get or args.all or args.info
+    batch = args.list or args.get or args.all or args.info or args.check
+
+    if args.check:
+        # Quiet, machine-readable: a setup script branches on the exit code.
+        try:
+            with Sprinter() as dev:
+                print(f"OK  {dev.product_name}  {dev.firmware}")
+                return EXIT_OK
+        except WrongDriver as exc:
+            print(f"WRONG_DRIVER  {exc.service}")
+            return EXIT_WRONG_DRIVER
+        except DeviceNotFound:
+            print("NO_DEVICE")
+            return EXIT_NO_DEVICE
+        except NoResponse:
+            print("NO_ANSWER")
+            return EXIT_NO_ANSWER
+        except SprinterError as exc:
+            print(f"FAILED  {exc}")
+            return EXIT_FAILED
 
     print()
     print("  " + r"  ___  ")

@@ -2,13 +2,11 @@
 
 # Installation and use
 
-Written for someone who just wants to get their measurements off the instrument
-and does not need to know how any of this works.
+Written for someone who just wants their measurements off the instrument and does
+not need to know how any of this works. A few minutes the first time, about a
+minute after that.
 
 **🇵🇱 Wersja polska: [INSTALL.pl.md](INSTALL.pl.md)**
-
-Steps 1 and 2 are done **once per computer**. After that you start at step 3.
-First time through takes about fifteen minutes; every time after that, a minute.
 
 ---
 
@@ -17,11 +15,34 @@ First time through takes about fifteen minutes; every time after that, a minute.
 * a Sprinter 150M or 250M
 * the Sprinter USB cable (the one that goes into the battery compartment)
 * a Windows 10 or 11 computer
-* administrator rights — for step 2 only
+* administrator rights — once, for a single step that runs itself
 
 ---
 
-## Step 1. Connect and switch on
+## Step 1. Get the package
+
+Download **`SprinterDownload-win64.zip`** from the **Releases** page and unpack it
+anywhere. The desktop is fine. Inside:
+
+```
+SprinterDownload.exe    the program itself
+SETUP.bat               this is what you run
+driver\                 the WinUSB driver package
+INSTALL.md              this guide
+```
+
+> **Windows will probably warn about an unknown publisher.** That is expected: the
+> program is not code-signed, because we are a survey office rather than a software
+> vendor. Click **More info → Run anyway**.
+>
+> To check the file first, open PowerShell in the folder and run
+> `Get-FileHash .\SprinterDownload.exe -Algorithm SHA256`. The result must match
+> the checksum published with the release. You can also build it yourself from
+> source — see `build_exe.bat`.
+
+---
+
+## Step 2. Connect and switch on
 
 1. **Take out the battery holder.** The socket is underneath it, inside the
    battery compartment. With the cable connected the Sprinter runs on USB power;
@@ -36,65 +57,21 @@ First time through takes about fifteen minutes; every time after that, a minute.
 
 ---
 
-## Step 2. The WinUSB driver — once per computer
+## Step 3. Run `SETUP.bat`
 
-Windows has to bind the Sprinter to the **WinUSB** driver. The tool for that is
-**Zadig**: a single free program that does not install itself, you just run it.
+That is the whole procedure. This one file:
 
-1. Download Zadig from **https://zadig.akeo.ie/** and run it. Accept the
-   administrator prompt.
-2. In the **Options** menu, tick **List All Devices**.
-3. In the drop-down at the top, select **Sprinter**.
-4. In the target box on the right (the one with ▲▼ arrows), choose **WinUSB**.
-5. Click **Install Driver** / **Replace Driver**.
-6. Wait for the confirmation, then close Zadig.
+1. asks the program whether it can reach the instrument,
+2. installs the WinUSB driver if it is missing — this is the only step that asks
+   for administrator rights, so accept the prompt,
+3. starts the program.
 
-That is all. This affects the Sprinter only and changes nothing else on the
-computer.
-
-> **Note:** after this, Leica's own *Sprinter Data Loader* will no longer see the
-> instrument on this computer. If it was working for you and you want it back,
-> see *Going back to Leica's software* at the end.
-
----
-
-## Step 3. Get the program
-
-Download **`SprinterDownload.exe`** from the **Releases** page of this
-repository. Anywhere is fine — the desktop works.
-
-**Windows will probably warn you about an unknown publisher.** That is expected:
-the program is not code-signed, because we are a survey office rather than a
-software vendor. Click **More info → Run anyway**.
-
-If you would rather check the file first, open PowerShell in the download folder:
-
-```powershell
-Get-FileHash .\SprinterDownload.exe -Algorithm SHA256
-```
-
-The result must match the checksum published with the release. You can also
-build the program yourself from source — see `build_exe.bat`.
-
----
-
-## Step 4. Download the data
-
-1. Make sure the Sprinter is **connected and switched on**, with the USB icon
-   on its display.
-2. Run **`SprinterDownload.exe`**.
-3. You should see the instrument identified at the top, for example:
-
-   ```
-   Instrument: Sprinter250  s/n 2xxxxxx  firmware P08.07.05
-   ```
-
-4. Type **`1`** and press Enter — *Download measurement data*.
-5. Wait. A full day of levelling takes some seconds.
+When the menu appears, type **`1`** and press Enter — *Download measurement data*.
 
 **Do not unplug the cable or switch the instrument off while it is downloading.**
+A full day of levelling takes some seconds.
 
-> Prefer Polish? Run it as `SprinterDownload.exe --lang pl`.
+> Prefer Polish? Run `SprinterDownload.exe --lang pl`.
 
 ---
 
@@ -125,23 +102,33 @@ Sprinter, so your data stays there until you delete it yourself.
 
 ## When something does not work
 
+`SETUP.bat` works out which of these it is and tells you. The same in a table:
+
 | What you see | What to do |
 |---|---|
-| `No Sprinter found on USB` | Check in order: cable seated, instrument **switched on**, USB icon on the display. The usual cause is a powered-down instrument — the Sprinter switches itself off after 15 minutes idle. |
-| `Windows has bound it to the '...' driver` | Step 2 was not done, or did not take. Repeat it with Zadig. |
+| `No Sprinter found on USB` | Cable seated, instrument **switched on**, USB icon on the display. The usual cause is a powered-down instrument — the Sprinter switches itself off after 15 minutes idle. |
+| `The instrument is connected but uses the wrong driver` | Accept the administrator prompt; the driver install takes a moment. |
 | `The instrument did not answer` | Close Leica's Sprinter Data Loader if it is open. Unplug the cable, wait five seconds, plug it back in. |
-| The window closes immediately | Run it from a command prompt so you can read the message, and include that message in your report. |
-| SmartScreen warning | "More info" → "Run anyway". The file is unsigned — see step 3. |
+| `The automatic driver installation did not take` | See below — do the driver step once by hand. |
 
-Still stuck? Open an issue and include: instrument model, Windows version and
-the **exact message** you saw.
+### Fallback: the driver by hand, with Zadig
+
+If the automatic install did not take, do it once yourself — four clicks:
+
+1. Download and run **https://zadig.akeo.ie/** (accept the elevation prompt).
+2. **Options → List All Devices**.
+3. Pick **Sprinter** in the drop-down, choose **WinUSB** in the box on the right.
+4. Press **Install Driver**, close Zadig and run `SETUP.bat` again.
+
+Still stuck? Open an issue and include: instrument model, Windows version and the
+**exact message** you saw.
 
 ---
 
 ## Going back to Leica's software
 
-If Leica's *Sprinter Data Loader* used to work on this computer and you want it
-back, reinstall Leica's driver:
+Binding the instrument to WinUSB means Leica's own *Sprinter Data Loader* will no
+longer see it on this computer. If it was working for you and you want it back:
 
 ```
 Sprinter_DataLoader\Drivers\amd64\dpinst.exe      (run as administrator)

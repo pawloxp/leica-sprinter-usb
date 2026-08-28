@@ -52,11 +52,20 @@ and which this project deliberately never issues.
 Two ways in, both fine. Full step-by-step guide: **[INSTALL.md](INSTALL.md)**
 (**[po polsku](INSTALL.pl.md)**).
 
-### The easy way — ready-made program
+### The easy way — ready-made package
 
-1. Download `SprinterDownload.exe` from the [Releases](../../releases) page.
-2. Do the one-time **driver step** (see below) — without it nothing will find the instrument.
-3. Plug in the Sprinter, switch it on, run the program, choose **1**.
+1. Download `SprinterDownload-win64.zip` from the [Releases](../../releases) page
+   and unpack it anywhere.
+2. Plug in the Sprinter and switch it on.
+3. Run **`SETUP.bat`**.
+
+That is the whole procedure. `SETUP.bat` asks the program whether it can reach the
+instrument, installs the WinUSB driver if it is missing — asking for administrator
+rights only for that one step — and then starts the program. If anything is wrong
+it says which of the four likely causes it is, and offers to retry.
+
+If the automatic driver install does not take, it points you at Zadig for the
+manual route described below.
 
 ### The nerd way — from source
 
