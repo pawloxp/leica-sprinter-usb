@@ -84,24 +84,25 @@ Loader on a machine where it still works, reinstall Leica's driver from
 
 ```
     ___
-   |   \    Leica Sprinter - pobieranie danych
+   |   \    Leica Sprinter - data download
    | |) |   v1.0.0  -  MIT licence, open source
    |___/    Dolnoslaskie Biuro Geodezyjne (DBG)
    /   \
 
   --------------------------------------------------------------
-Przyrzad: Sprinter250  nr 2xxxxxx  firmware P08.07.05
+Instrument: Sprinter250  s/n 2xxxxxx  firmware P08.07.05
 
-Co chcesz zrobic?
-  1. Pobierz dane pomiarowe  (zwykle o to chodzi)
-  2. Pokaz, co jest zapisane w przyrzadzie
-  3. Pobierz wszystkie pliki z przyrzadu
-  4. Informacje o przyrzadzie
-  0. Zakoncz
+What would you like to do?
+  1. Download measurement data  (this is what you normally want)
+  2. Show what is stored in the instrument
+  3. Download every file from the instrument
+  4. Instrument information
+  0. Quit
 ```
 
-The interface follows your Windows display language — Polish on a Polish system,
-English everywhere else. Force it with `--lang pl` or `--lang en`.
+The interface is English. A Polish translation ships with it — run with
+`--lang pl`, or set `SPRINTER_LANG=pl`. Other translations are welcome: they are
+plain dictionaries at the top of `sprinter_usb.py`.
 
 ## Reading the output
 

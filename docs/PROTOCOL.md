@@ -99,6 +99,19 @@ transact(cmd, cmdLen, resp, respLen):
 Requests and replies are **fixed length**. There is no framing, no length
 prefix at the transport layer, no terminator and no checksum.
 
+### The first transaction is swallowed — **verified**
+
+Immediately after the pipes are opened, the instrument accepts one command and
+never answers it. The write succeeds; the read times out. Every transaction
+after that behaves normally.
+
+This is easy to misread as a dead instrument, because the symptom is identical
+to a device that is switched off. Send one throwaway command on connect and
+discard the result — `Sprinter._prime()` in `sprinter_usb.py` does exactly that.
+
+Nothing in `IUSB.dll` compensates for this, so the original Data Loader probably
+loses its first query too and simply never shows it.
+
 ---
 
 ## 4. Simple commands — **verified**

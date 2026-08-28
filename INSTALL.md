@@ -82,10 +82,14 @@ Możesz też zbudować program samodzielnie ze źródła — patrz `build_exe.ba
 3. Powinieneś zobaczyć u góry nazwę przyrządu i jego numer, na przykład:
 
    ```
-   Przyrzad: Sprinter250  nr 2xxxxxx  firmware P08.07.05
+   Instrument: Sprinter250  s/n 2xxxxxx  firmware P08.07.05
    ```
 
-4. Wpisz **`1`** i naciśnij Enter.
+4. Wpisz **`1`** i naciśnij Enter. Pozycja **1** to *Download measurement data* —
+   właśnie o nią chodzi.
+
+> Program mówi po angielsku, bo jest udostępniony międzynarodowo. Jeśli wolisz
+> polski, uruchom go z wiersza poleceń: `SprinterDownload.exe --lang pl`.
 5. Poczekaj. Pobieranie całodziennego pomiaru trwa kilkanaście sekund.
 
 **Nie odłączaj kabla i nie wyłączaj przyrządu w trakcie pobierania.**
@@ -121,9 +125,9 @@ więc dane zostają tam do momentu, aż sam je usuniesz.
 
 | Co widzisz | Co zrobić |
 |---|---|
-| „Nie znaleziono Sprintera na USB" | Sprawdź po kolei: kabel wpięty, przyrząd **włączony**, ikona USB na ekranie. Najczęstsza przyczyna to wyłączony przyrząd — Sprinter sam gaśnie po 15 minutach bezczynności. |
-| „Windows przypisał mu sterownik…" | Krok 2 nie został wykonany albo się nie powiódł. Powtórz go Zadigiem. |
-| „Przyrzad nie odpowiedzial" | Zamknij Sprinter Data Loader, jeśli jest otwarty. Odłącz kabel, odczekaj pięć sekund, podłącz ponownie. |
+| `No Sprinter found on USB` | Sprawdź po kolei: kabel wpięty, przyrząd **włączony**, ikona USB na ekranie. Najczęstsza przyczyna to wyłączony przyrząd — Sprinter sam gaśnie po 15 minutach bezczynności. |
+| `Windows has bound it to the '...' driver` | Krok 2 nie został wykonany albo się nie powiódł. Powtórz go Zadigiem. |
+| `The instrument did not answer` | Zamknij Sprinter Data Loader, jeśli jest otwarty. Odłącz kabel, odczekaj pięć sekund, podłącz ponownie. |
 | Program zamyka się od razu | Uruchom go z wiersza poleceń (`cmd`), żeby zobaczyć komunikat, i wyślij go nam w zgłoszeniu. |
 | Ostrzeżenie SmartScreen | „Więcej informacji" → „Uruchom mimo to". Plik nie jest podpisany — patrz krok 3. |
 

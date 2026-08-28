@@ -153,16 +153,10 @@ MESSAGES = {
 
 
 def detect_language() -> str:
+    """English by default. Other languages are opt-in via --lang or SPRINTER_LANG."""
     env = os.environ.get("SPRINTER_LANG", "").lower()
     if env in MESSAGES:
         return env
-    try:
-        import ctypes
-        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF
-        if lang_id == 0x15:      # LANG_POLISH
-            return "pl"
-    except Exception:
-        pass
     return "en"
 
 
@@ -287,6 +281,7 @@ class Sprinter:
             except usb.core.USBError:
                 pass
         self._dev = dev
+        self._prime()
 
     def close(self) -> None:
         if self._dev is not None and self._usb is not None:
@@ -329,9 +324,24 @@ class Sprinter:
 
     # -- simple commands ---------------------------------------------------
 
-    def _simple(self, opcode: int, length: int) -> bytes:
+    def _prime(self) -> None:
+        """Absorb the first transaction, which the instrument always ignores.
+
+        Freshly opened pipes swallow one command: it is written successfully but
+        never answered. Every transaction after that behaves normally. Sending a
+        harmless read here means callers never see the quirk.
+        """
+        try:
+            self._simple(CMD_SERIAL, 16, retry=False)
+        except SprinterError:
+            pass
+
+    def _simple(self, opcode: int, length: int, retry: bool = True) -> bytes:
         self._write(struct.pack("<I", 0x20000000 | opcode))
-        return self._read(length)
+        data = self._read(length)
+        if not data and retry:
+            data = self._simple(opcode, length, retry=False)
+        return data
 
     def _text(self, opcode: int) -> str:
         """Text replies are uint16 length followed by ASCII."""
